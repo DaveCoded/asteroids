@@ -30,6 +30,7 @@ def main():
     player = Player(player_x, player_y)
     asteroid_field = AsteroidField()
 
+    # Game loop
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -42,6 +43,10 @@ def main():
             if asteroid.collides_with(player):
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    asteroid.split()
+                    shot.kill()
 
         for drawable in drawables:
             drawable.draw(screen)
